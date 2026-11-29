@@ -6,6 +6,13 @@ RED_FLAGS = {
     "telegram only": 15,
     "whatsapp interview": 15,
     "guaranteed placement": 20,
+    "outside the city": 25,
+    "cannot visit": 25,
+    "advance immediately": 30,
+    "to reserve": 20,
+    "payment screenshot": 20,
+    "personal documents": 15,
+    "no refund": 25,
 }
 
 def analyze_listing(text: str) -> dict:
@@ -20,5 +27,5 @@ def analyze_listing(text: str) -> dict:
     return {"risk_score": min(score, 100), "risk_level": risk, "flags_found": matched}
 
 if __name__ == "__main__":
-    sample = "Urgent payment needed for registration fee via WhatsApp interview."
+    sample = "I am currently outside the city, so you cannot visit. Pay advance immediately to reserve. No refund!"
     print(analyze_listing(sample))

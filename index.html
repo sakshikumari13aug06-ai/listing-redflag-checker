@@ -14,7 +14,7 @@
 <body>
   <h1>Listing Red-Flag Checker</h1>
   <p>Paste an internship or rental message below to check for scam red flags.</p>
-  <textarea id="listing" placeholder="e.g., Urgent payment needed for registration fee via WhatsApp interview..."></textarea>
+  <textarea id="listing" placeholder="e.g., Pay advance immediately to reserve the flat..."></textarea>
   <button onclick="checkListing()">Analyze Listing</button>
   <div class="result" id="output">Result will appear here.</div>
 
@@ -26,7 +26,14 @@
       "urgent payment": 20,
       "telegram only": 15,
       "whatsapp interview": 15,
-      "guaranteed placement": 20
+      "guaranteed placement": 20,
+      "outside the city": 25,
+      "cannot visit": 25,
+      "advance immediately": 30,
+      "to reserve": 20,
+      "payment screenshot": 20,
+      "personal documents": 15,
+      "no refund": 25
     };
 
     function checkListing() {
