@@ -4,7 +4,7 @@ RED_FLAGS = {
     "pay upfront": 30,
     "urgent payment": 20,
     "telegram only": 15,
-    "whatsapp interview": 15,
+    "whatsapp": 15,
     "guaranteed placement": 20,
     "outside the city": 25,
     "cannot visit": 25,
@@ -13,6 +13,11 @@ RED_FLAGS = {
     "payment screenshot": 20,
     "personal documents": 15,
     "no refund": 25,
+    "aadhaar": 25,
+    "bank details": 25,
+    "otp": 35,
+    "limited seats": 15,
+    "pay now": 20,
 }
 
 def analyze_listing(text: str) -> dict:
@@ -27,5 +32,5 @@ def analyze_listing(text: str) -> dict:
     return {"risk_score": min(score, 100), "risk_level": risk, "flags_found": matched}
 
 if __name__ == "__main__":
-    sample = "I am currently outside the city, so you cannot visit. Pay advance immediately to reserve. No refund!"
+    sample = "Pay registration fee immediately. Send Aadhaar card, bank details and OTP on WhatsApp."
     print(analyze_listing(sample))
